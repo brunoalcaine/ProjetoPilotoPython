@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Fornecedor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container small">
+    <h2>Cadastrar Fornecedor</h2>
+
+    <form method="POST">
+        <label>Nome:</label>
+        <input type="text" name="nome" required>
+
+        <label>Email:</label>
+        <input type="email" name="email">
+
+        <label>Telefone:</label>
+        <input type="text" name="telefone">
+
+        <label>Endereço:</label>
+        <textarea name="endereco"></textarea>
+
+        <input type="submit" value="Cadastrar Fornecedor">
+    </form>
+
+    <div class="buttons">
+        <a href="{{ url_for('fornecedor_lista') }}">Ver Fornecedores</a>
+        <a href="{{ url_for('index') }}">Voltar ao Menu</a>
+    </div>
+</div>
+</body>
+</html>

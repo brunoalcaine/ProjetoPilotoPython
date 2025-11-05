@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Agendamentos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>📅 Lista de Agendamentos</h2>
+
+    {% if agenda %}
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Funcionário</th>
+          <th>Serviço</th>
+          <th>Cliente</th>
+          <th>Data</th>
+          <th>Hora</th>
+          <th>Observação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in agenda %}
+        <tr>
+          <td>{{ a[0] }}</td>
+          <td>{{ a[1] }}</td>
+          <td>{{ a[2] }}</td>
+          <td>{{ a[3] or '-' }}</td>
+          <td>{{ a[4].strftime('%d/%m/%Y') }}</td>
+          <td>{{ a[5].strftime('%H:%M') }}</td>
+          <td>{{ a[6] or '-' }}</td>
+          <td>
+            <div class="actions">
+              <a href="{{ url_for('agenda_editar', id=a[0]) }}" class="edit">Editar</a>
+              <a href="{{ url_for('agenda_excluir', id=a[0]) }}" class="delete">Excluir</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Nenhum agendamento cadastrado ainda.</p>
+    {% endif %}
+
+    <div class="buttons">
+      <a href="{{ url_for('agenda_cadastro') }}">Novo Agendamento</a>
+      <a href="{{ url_for('index') }}">Voltar ao Menu</a>
+    </div>
+  </div>
+</body>
+</html>

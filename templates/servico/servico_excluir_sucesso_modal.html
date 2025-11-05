@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Serviço Excluído</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='servico_excluido.png') }}" alt="Serviço excluído">
+        <h2>Serviço excluído com sucesso!</h2>
+        <p>O registro do serviço foi removido do sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('servico_lista') }}" class="btn">Ver lista de serviços</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao menu principal</a>
+        </div>
+    </div>
+</body>
+</html>

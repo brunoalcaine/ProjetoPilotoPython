@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Produtos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Lista de Produtos</h2>
+
+        {% if produtos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Preço (R$)</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produtos %}
+                <tr>
+                    <td>{{ p[0] }}</td>
+                    <td>{{ p[1] }}</td>
+                    <td>{{ p[2] }}</td>
+                    <td>{{ "%.2f"|format(p[3]) }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('produto_editar', id=p[0]) }}" class="edit">Editar</a>
+                        <a href="{{ url_for('produto_excluir', id=p[0]) }}" class="delete">Excluir</a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Nenhum produto cadastrado ainda.</p>
+        {% endif %}
+
+        <div class="buttons">
+            <a href="{{ url_for('produto_cadastro') }}">Cadastrar Produto</a>
+            <a href="{{ url_for('index') }}">Voltar à Tela Inicial</a>
+        </div>
+    </div>
+</body>
+</html>

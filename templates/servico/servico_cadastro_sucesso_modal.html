@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Serviço Cadastrado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='cadastrado.png') }}" alt="Serviço cadastrado">
+        <h2>Serviço {{ nome }} cadastrado com sucesso!</h2>
+        <p>O serviço foi adicionado ao sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('servico_lista') }}" class="btn">Ver lista de serviços</a>
+            <a href="{{ url_for('servico_cadastro') }}" class="btn">Cadastrar Outro</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao menu principal</a>
+        </div>
+    </div>
+</body>
+</html>

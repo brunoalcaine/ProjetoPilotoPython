@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes da Venda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>📋 Detalhes da Venda #{{ venda[0] }}</h2>
+
+        <div class="info-box">
+            <p><strong>Data da Venda:</strong> {{ venda[1] }}</p>
+            <p><strong>Cliente:</strong> {{ venda[2] }}</p>
+            <p><strong>Valor Total:</strong> R$ {{ "%.2f"|format(venda[3]) }}</p>
+        </div>
+
+        <h3>🛒 Produtos</h3>
+        {% if produtos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Valor Unitário (R$)</th>
+                    <th>Subtotal (R$)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in produtos %}
+                <tr>
+                    <td>{{ p[0] }}</td>
+                    <td>{{ p[1] }}</td>
+                    <td>{{ "%.2f"|format(p[2]) }}</td>
+                    <td>{{ "%.2f"|format(p[1] * p[2]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Nenhum produto foi incluído nesta venda.</p>
+        {% endif %}
+
+        <h3>🧰 Serviços</h3>
+        {% if servicos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Quantidade</th>
+                    <th>Valor Unitário (R$)</th>
+                    <th>Subtotal (R$)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in servicos %}
+                <tr>
+                    <td>{{ s[0] }}</td>
+                    <td>{{ s[1] }}</td>
+                    <td>{{ "%.2f"|format(s[2]) }}</td>
+                    <td>{{ "%.2f"|format(s[1] * s[2]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Nenhum serviço foi incluído nesta venda.</p>
+        {% endif %}
+
+        <div class="buttons">
+            <a href="{{ url_for('venda_lista') }}">← Voltar à Lista de Vendas</a>
+            <a href="{{ url_for('index') }}">🏠 Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

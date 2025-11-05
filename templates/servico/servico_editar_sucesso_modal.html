@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Serviço Atualizado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='atualizado.png') }}" alt="Serviço atualizado">
+        <h2>Serviço {{ nome }} atualizado!</h2>
+        <p>As informações foram salvas com sucesso.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('servico_lista') }}" class="btn">Ver lista de serviços</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao menu principal</a>
+        </div>
+    </div>
+</body>
+</html>

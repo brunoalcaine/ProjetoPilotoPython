@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Serviços</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Lista de Serviços</h2>
+
+        {% if servicos %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Descrição</th>
+                    <th>Preço (R$)</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in servicos %}
+                <tr>
+                    <td>{{ s[0] }}</td>
+                    <td>{{ s[1] }}</td>
+                    <td>{{ s[2] }}</td>
+                    <td>{{ "%.2f"|format(s[3]) }}</td>
+                    <td class="actions">
+                        <a href="{{ url_for('servico_editar', id=s[0]) }}" class="edit">Editar</a>
+                        <a href="{{ url_for('servico_excluir', id=s[0]) }}" class="delete">Excluir</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty">Nenhum serviço cadastrado ainda.</p>
+        {% endif %}
+
+        <div class="buttons">
+            <a href="{{ url_for('servico_cadastro') }}">Cadastrar Serviço</a>
+            <a href="{{ url_for('index') }}">Voltar à Tela Inicial</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Funcionário Atualizado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='atualizado.png') }}" alt="Funcionário atualizado">
+        <h2>Funcionário {{ nome }} atualizado com sucesso!</h2>
+        <p>As informações foram salvas corretamente.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('funcionario_lista') }}" class="btn">Ver Lista de Funcionários</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

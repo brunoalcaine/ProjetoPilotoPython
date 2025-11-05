@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendamento Excluído</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='excluir.png') }}" alt="Agendamento excluído">
+        <h2>Agendamento excluído com sucesso!</h2>
+        <p>O registro foi removido do sistema.</p>
+        <div class="buttons">
+            <a href="{{ url_for('agenda_lista') }}" class="btn">Ver Lista</a>
+            <a href="{{ url_for('index') }}" class="btn">Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

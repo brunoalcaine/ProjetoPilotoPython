@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Estoque</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Lista de Entradas de Estoque</h2>
+
+    {% if estoque %}
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Produto</th>
+          <th>Marca</th>
+          <th>Fornecedor</th>
+          <th>Quantidade</th>
+          <th>Valor Unitário (R$)</th>
+          <th>Data de Entrada</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in estoque %}
+        <tr>
+          <td>{{ e[0] }}</td>
+          <td title="{{ e[1] }}">{{ e[1] }}</td>
+          <td>{{ e[3] or '-' }}</td>
+          <td>{{ e[2] or '-' }}</td>
+          <td>{{ e[4] }}</td>
+          <td>R$ {{ "%.2f"|format(e[6]) }}</td>
+          <td>{{ e[5].strftime('%d/%m/%Y') if e[5] else '-' }}</td>
+          <td>
+            <div class="actions">
+              <a href="{{ url_for('estoque_editar', id=e[0]) }}" class="edit">Editar</a>
+              <a href="{{ url_for('estoque_excluir', id=e[0]) }}" class="delete">Excluir</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Nenhuma entrada de estoque cadastrada ainda.</p>
+    {% endif %}
+
+    <div class="buttons">
+      <a href="{{ url_for('estoque_cadastro') }}">Registrar Nova Entrada</a>
+      <a href="{{ url_for('index') }}">Voltar ao Menu</a>
+    </div>
+  </div>
+</body>
+</html>

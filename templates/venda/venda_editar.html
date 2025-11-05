@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Venda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container small">
+        <h2>Editar Venda #{{ venda[0] }}</h2>
+
+        <form method="POST">
+            <label>Data da Venda:</label>
+            <input type="date" name="data_venda" value="{{ venda[1] }}" required>
+
+            <label>Cliente:</label>
+            <select name="cliente_id" required>
+                {% for c in clientes %}
+                    <option value="{{ c[0] }}" {% if c[0] == venda[2] %}selected{% endif %}>
+                        {{ c[1] }} {{ c[2] }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Valor Total (R$):</label>
+            <input type="number" name="valor_total" step="0.01" value="{{ "%.2f"|format(venda[3]) }}" required>
+
+            <input type="submit" value="Salvar Alterações">
+        </form>
+
+        <div class="buttons">
+            <a href="{{ url_for('venda_lista') }}">← Voltar à Lista de Vendas</a>
+        </div>
+    </div>
+</body>
+</html>

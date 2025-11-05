@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Funcionários</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Lista de Funcionários</h2>
+
+    {% if funcionarios %}
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Cargo</th>
+          <th>Email</th>
+          <th>Telefone</th>
+          <th>Salário (R$)</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in funcionarios %}
+        <tr>
+          <td>{{ f[0] }}</td>
+          <td>{{ f[1] }}</td>
+          <td>{{ f[2] }}</td>
+          <td title="{{ f[3] or '-' }}">{{ f[3] or '-' }}</td>
+          <td>{{ f[4] or '-' }}</td>
+          <td>R$ {{ "%.2f"|format(f[5]) }}</td>
+          <td>
+            <div class="actions">
+              <a href="{{ url_for('funcionario_editar', id=f[0]) }}" class="edit">Editar</a>
+              <a href="{{ url_for('funcionario_excluir', id=f[0]) }}" class="delete">Excluir</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Nenhum funcionário cadastrado ainda.</p>
+    {% endif %}
+
+    <div class="buttons">
+      <a href="{{ url_for('funcionario_cadastro') }}">Cadastrar Funcionário</a>
+      <a href="{{ url_for('index') }}">Voltar ao Menu</a>
+    </div>
+  </div>
+</body>
+</html>

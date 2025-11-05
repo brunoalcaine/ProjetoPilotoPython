@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Fornecedor Excluído</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='excluir.png') }}" alt="Fornecedor excluído">
+        <h2>Fornecedor excluído com sucesso!</h2>
+        <p>O registro foi removido do sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('fornecedor_lista') }}" class="btn">Ver Lista de Fornecedores</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

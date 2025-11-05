@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Venda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Registrar Venda</h2>
+
+        <form method="POST">
+            <label>Data da Venda:</label>
+            <input type="date" name="data_venda" required>
+
+            <label>Cliente:</label>
+            <select name="cliente_id" required>
+                <option value="">Selecione o cliente</option>
+                {% for c in clientes %}
+                <option value="{{ c[0] }}">{{ c[1] }} {{ c[2] }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Produtos -->
+            <div id="produtos-section">
+                <label>Produtos:</label>
+                <div class="item-row">
+                    <select name="produto_id[]" required>
+                        <option value="">Selecione o produto</option>
+                        {% for p in produtos %}
+                        <option value="{{ p[0] }}">{{ p[1] }} — R$ {{ "%.2f"|format(p[2]) }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="number" name="quantidade_produto[]" min="1" placeholder="Qtd" required>
+                </div>
+            </div>
+            <span class="add-link" onclick="adicionarProduto()">+ Adicionar outro produto</span>
+
+            <!-- Serviços -->
+            <div id="servicos-section">
+                <label>Serviços:</label>
+                <div class="item-row">
+                    <select name="servico_id[]" required>
+                        <option value="">Selecione o serviço</option>
+                        {% for s in servicos %}
+                        <option value="{{ s[0] }}">{{ s[1] }} — R$ {{ "%.2f"|format(s[2]) }}</option>
+                        {% endfor %}
+                    </select>
+                    <input type="number" name="quantidade_servico[]" min="1" placeholder="Qtd" required>
+                </div>
+            </div>
+            <span class="add-link" onclick="adicionarServico()">+ Adicionar outro serviço</span>
+
+            <button type="submit" class="btn-primary">Registrar Venda</button>
+        </form>
+
+        <div class="buttons">
+            <a href="{{ url_for('venda_lista') }}" class="btn">Ver Lista de Vendas</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu</a>
+        </div>
+    </div>
+
+    <script>
+        // Serializa produtos e serviços vindos do Flask em JSON
+        const produtosData = {{ produtos|tojson|safe }};
+        const servicosData = {{ servicos|tojson|safe }};
+
+        function adicionarProduto() {
+            const produtosSection = document.getElementById("produtos-section");
+            const div = document.createElement("div");
+            div.className = "item-row";
+
+            const select = document.createElement("select");
+            select.name = "produto_id[]";
+            select.required = true;
+
+            const optionDefault = document.createElement("option");
+            optionDefault.value = "";
+            optionDefault.textContent = "Selecione o produto";
+            select.appendChild(optionDefault);
+
+            produtosData.forEach(p => {
+                const option = document.createElement("option");
+                option.value = p[0];
+                option.textContent = `${p[1]} — R$ ${p[2].toFixed(2)}`;
+                select.appendChild(option);
+            });
+
+            const qtd = document.createElement("input");
+            qtd.type = "number";
+            qtd.name = "quantidade_produto[]";
+            qtd.min = 1;
+            qtd.placeholder = "Qtd";
+            qtd.required = true;
+
+            div.appendChild(select);
+            div.appendChild(qtd);
+            produtosSection.appendChild(div);
+        }
+
+        function adicionarServico() {
+            const servicosSection = document.getElementById("servicos-section");
+            const div = document.createElement("div");
+            div.className = "item-row";
+
+            const select = document.createElement("select");
+            select.name = "servico_id[]";
+            select.required = true;
+
+            const optionDefault = document.createElement("option");
+            optionDefault.value = "";
+            optionDefault.textContent = "Selecione o serviço";
+            select.appendChild(optionDefault);
+
+            servicosData.forEach(s => {
+                const option = document.createElement("option");
+                option.value = s[0];
+                option.textContent = `${s[1]} — R$ ${s[2].toFixed(2)}`;
+                select.appendChild(option);
+            });
+
+            const qtd = document.createElement("input");
+            qtd.type = "number";
+            qtd.name = "quantidade_servico[]";
+            qtd.min = 1;
+            qtd.placeholder = "Qtd";
+            qtd.required = true;
+
+            div.appendChild(select);
+            div.appendChild(qtd);
+            servicosSection.appendChild(div);
+        }
+    </script>
+</body>
+</html>

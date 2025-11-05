@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Fornecedor Cadastrado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='cadastrado.png') }}" alt="Fornecedor cadastrado">
+        <h2>Fornecedor {{ nome }} cadastrado com sucesso!</h2>
+        <p>As informações do fornecedor foram salvas no sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('fornecedor_lista') }}" class="btn">Ver Lista de Fornecedores</a>
+            <a href="{{ url_for('fornecedor_cadastro') }}" class="btn">Cadastrar Outro</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

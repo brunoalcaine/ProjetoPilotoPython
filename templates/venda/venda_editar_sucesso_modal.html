@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Venda Atualizada</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='atualizado.png') }}" alt="Venda atualizada">
+        <h2>Venda atualizada com sucesso!</h2>
+        <p>As informações foram salvas no sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('venda_lista') }}" class="btn">Ver lista de vendas</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao menu principal</a>
+        </div>
+    </div>
+</body>
+</html>

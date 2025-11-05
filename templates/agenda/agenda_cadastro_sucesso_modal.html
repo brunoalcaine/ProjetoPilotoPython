@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendamento Realizado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='cadastrado.png') }}" alt="Agendamento cadastrado">
+        <h2>Agendamento realizado com sucesso!</h2>
+        <p>O horário foi registrado na agenda do funcionário.</p>
+        <div class="buttons">
+            <a href="{{ url_for('agenda_lista') }}" class="btn">Ver Lista</a>
+            <a href="{{ url_for('agenda_cadastro') }}" class="btn">Novo Agendamento</a>
+            <a href="{{ url_for('index') }}" class="btn">Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

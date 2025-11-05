@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Fornecedor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container small">
+        <h2>Editar Fornecedor</h2>
+
+        <form method="POST">
+            <label>Nome:</label>
+            <input type="text" name="nome" value="{{ fornecedor[1] }}" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ fornecedor[2] or '' }}">
+
+            <label>Telefone:</label>
+            <input type="text" name="telefone" value="{{ fornecedor[3] or '' }}">
+
+            <label>Endereço:</label>
+            <input type="text" name="endereco" value="{{ fornecedor[4] or '' }}">
+
+            <input type="submit" value="Salvar Alterações">
+        </form>
+
+        <div class="buttons">
+            <a href="{{ url_for('fornecedor_lista') }}">← Voltar à Lista de Fornecedores</a>
+        </div>
+    </div>
+</body>
+</html>

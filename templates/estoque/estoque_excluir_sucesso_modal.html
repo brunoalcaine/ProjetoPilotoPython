@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrada de Estoque Excluída</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='excluir.png') }}" alt="Entrada de estoque excluída">
+        <h2>Entrada de estoque excluída com sucesso!</h2>
+        <p>O registro foi removido do sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('estoque_lista') }}" class="btn">Ver Lista de Estoque</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

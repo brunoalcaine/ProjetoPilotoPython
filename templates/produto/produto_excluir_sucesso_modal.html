@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Produto Excluído</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='produto_excluido.png') }}" alt="Produto excluído">
+        <h2>Produto excluído com sucesso!</h2>
+        <p>O registro do produto foi removido do sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('produto_lista') }}" class="btn">Ver lista de produtos</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao menu principal</a>
+        </div>
+    </div>
+</body>
+</html>

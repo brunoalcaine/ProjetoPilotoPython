@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Estoque Registrado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='atualizado.png') }}" alt="Estoque registrado">
+        <h2>Entrada de Estoque Registrada!</h2>
+        <p>Os dados foram salvos com sucesso.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('estoque_lista') }}" class="btn">Ver Estoque</a>
+            <a href="{{ url_for('estoque_cadastro') }}" class="btn">Cadastrar Outro</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Início - Sistema de Gestão Empresarial</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>📋 Sistema de Gestão Empresarial</h1>
+
+    <div class="dashboard">
+
+        <!-- CLIENTES -->
+        <div class="card">
+            <h2>👥 Clientes</h2>
+            <p>Cadastre, edite e consulte informações de seus clientes.</p>
+            <a href="{{ url_for('cliente_cadastro') }}" class="btn">Cadastrar</a>
+            <a href="{{ url_for('cliente_lista') }}" class="btn">Ver Lista</a>
+        </div>
+
+        <!-- PRODUTOS -->
+        <div class="card">
+            <h2>📦 Produtos</h2>
+            <p>Gerencie os produtos disponíveis para venda.</p>
+            <a href="{{ url_for('produto_cadastro') }}" class="btn">Cadastrar</a>
+            <a href="{{ url_for('produto_lista') }}" class="btn">Ver Lista</a>
+        </div>
+
+        <!-- SERVIÇOS -->
+        <div class="card">
+            <h2>🧰 Serviços</h2>
+            <p>Cadastre e consulte serviços prestados pela empresa.</p>
+            <a href="{{ url_for('servico_cadastro') }}" class="btn">Cadastrar</a>
+            <a href="{{ url_for('servico_lista') }}" class="btn">Ver Lista</a>
+        </div>
+
+        <!-- FORNECEDORES -->
+        <div class="card">
+            <h2>🏭 Fornecedores</h2>
+            <p>Registre e mantenha informações sobre seus fornecedores.</p>
+            <a href="{{ url_for('fornecedor_cadastro') }}" class="btn">Cadastrar</a>
+            <a href="{{ url_for('fornecedor_lista') }}" class="btn">Ver Lista</a>
+        </div>
+
+        <!-- FUNCIONÁRIOS -->
+        <div class="card">
+            <h2>👔 Funcionários</h2>
+            <p>Gerencie o cadastro, cargos e informações de funcionários.</p>
+            <a href="{{ url_for('funcionario_cadastro') }}" class="btn">Cadastrar</a>
+            <a href="{{ url_for('funcionario_lista') }}" class="btn">Ver Lista</a>
+        </div>
+
+        <!-- ESTOQUE -->
+        <div class="card">
+            <h2>📦 Estoque</h2>
+            <p>Controle as entradas e saídas de produtos no estoque.</p>
+            <a href="{{ url_for('estoque_cadastro') }}" class="btn">Cadastrar</a>
+            <a href="{{ url_for('estoque_lista') }}" class="btn">Ver Lista</a>
+        </div>
+
+        <!-- VENDAS -->
+        <div class="card">
+            <h2>💰 Vendas</h2>
+            <p>Registre novas vendas e acompanhe os resultados.</p>
+            <a href="{{ url_for('venda_registro') }}" class="btn">Cadastrar</a>
+            <a href="{{ url_for('venda_lista') }}" class="btn">Ver Lista</a>
+        </div>
+
+        <!-- AGENDA -->
+        <div class="card">
+            <h2>📅 Agenda</h2>
+            <p>Agende serviços e consulte horários dos funcionários.</p>
+            <a href="{{ url_for('agenda_cadastro') }}" class="btn">Novo Agendamento</a>
+            <a href="{{ url_for('agenda_lista') }}" class="btn">Ver Lista</a>
+        </div>
+
+
+    </div>
+
+    <div class="footer">
+        Desenvolvido com Flask 🐍 — Sistema de Gestão Empresarial © 2025
+    </div>
+</body>
+</html>

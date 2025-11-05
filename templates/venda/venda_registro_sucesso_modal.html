@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Venda Registrada</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='venda_sucesso.png') }}" alt="Venda registrada">
+        <h2>Venda registrada com sucesso!</h2>
+        <p>A venda foi salva no sistema e os dados foram atualizados corretamente.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('venda_lista') }}" class="btn">Ver Lista de Vendas</a>
+            <a href="{{ url_for('venda_registro') }}" class="btn">Registrar Nova Venda</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

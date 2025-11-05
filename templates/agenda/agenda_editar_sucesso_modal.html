@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendamento Atualizado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='atualizado.png') }}" alt="Agendamento atualizado">
+        <h2>Agendamento atualizado com sucesso!</h2>
+        <p>As informações foram salvas corretamente.</p>
+        <div class="buttons">
+            <a href="{{ url_for('agenda_lista') }}" class="btn">Ver Lista</a>
+            <a href="{{ url_for('index') }}" class="btn">Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

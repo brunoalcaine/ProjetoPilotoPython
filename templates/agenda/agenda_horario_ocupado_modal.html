@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Horário Indisponível</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal">
+        <img src="{{ url_for('static', filename='alerta.png') }}" alt="Horário ocupado">
+        <h2>⚠️ Horário indisponível</h2>
+        <p>O funcionário já possui um agendamento às <strong>{{ hora }}</strong>.</p>
+        <p>Por favor, escolha outro horário livre.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('agenda_cadastro') }}" class="btn">Tentar outro horário</a>
+            <a href="{{ url_for('agenda_lista') }}" class="btn">Ver Agenda</a>
+        </div>
+    </div>
+</body>
+</html>

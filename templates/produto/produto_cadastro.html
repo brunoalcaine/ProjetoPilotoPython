@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Produto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Cadastro de Produto</h2>
+
+    <form method="POST" action="/produto_cadastro">
+        <label>Nome do Produto:</label>
+        <input type="text" id="nome" name="nome" required><br>
+
+        <label>Descrição:</label>
+        <textarea id="descricao" name="descricao"></textarea><br>
+
+        <label>Preço (R$):</label>
+        <input type="number" id="preco" name="preco" step="0.01" required><br>
+
+        <input type="submit" value="Cadastrar Produto">
+    </form>
+
+    <div class="buttons">
+        <a href="{{ url_for('index') }}">Voltar à Tela Inicial</a>
+    </div>
+</body>
+</html>

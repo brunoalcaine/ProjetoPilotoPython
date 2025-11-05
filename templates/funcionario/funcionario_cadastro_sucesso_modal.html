@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Funcionário Cadastrado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='cadastrado.png') }}" alt="Funcionário cadastrado">
+        <h2>Funcionário {{ nome }} cadastrado com sucesso!</h2>
+        <p>As informações foram salvas no sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('funcionario_lista') }}" class="btn">Ver Lista de Funcionários</a>
+            <a href="{{ url_for('funcionario_cadastro') }}" class="btn">Cadastrar Outro</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Vendas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Lista de Vendas</h2>
+
+        <!-- 🔹 Filtro de data compacto -->
+        <form method="GET" class="filter-form">
+            <label>De:</label>
+            <input type="date" name="data_inicio" value="{{ request.args.get('data_inicio', '') }}">
+            <label>Até:</label>
+            <input type="date" name="data_fim" value="{{ request.args.get('data_fim', '') }}">
+            <button type="submit">Filtrar</button>
+            <a href="{{ url_for('venda_lista') }}" class="btn-clear">Limpar</a>
+        </form>
+
+        {% if vendas %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data</th>
+                    <th>Cliente</th>
+                    <th>Valor Total (R$)</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set total = 0 %}
+                {% for v in vendas %}
+                    {% set total = total + (v[3] or 0) %}
+                    <tr>
+                        <td>{{ v[0] }}</td>
+                        <td>{{ v[1].strftime('%d/%m/%Y') if v[1] else '' }}</td>
+                        <td>{{ v[2] }}</td>
+                        <td>R$ {{ "%.2f"|format(v[3]) }}</td>
+                        <td class="actions">
+                            <a href="{{ url_for('venda_detalhe', id=v[0]) }}" class="edit">Ver Detalhes</a>
+                            <a href="{{ url_for('venda_excluir', id=v[0]) }}" class="delete">Excluir</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="total-box">
+            Total de Vendas: R$ {{ "{:,.2f}".format(total_vendas or 0).replace(",", "X").replace(".", ",").replace("X", ".") }}
+        </div>
+
+
+
+        {% else %}
+        <p class="empty">Nenhuma venda registrada nesse período.</p>
+        {% endif %}
+
+        <div class="buttons">
+            <a href="{{ url_for('venda_registro') }}">Registrar Nova Venda</a>
+            <a href="{{ url_for('index') }}">Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>

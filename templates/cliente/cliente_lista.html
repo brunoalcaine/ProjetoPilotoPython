@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Lista de Clientes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Lista de Clientes</h2>
+
+    {% if clientes %}
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Sobrenome</th>
+          <th>Email</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in clientes %}
+        <tr>
+          <td>{{ c[0] }}</td>
+          <td>{{ c[1] }}</td>
+          <td>{{ c[2] }}</td>
+          <td title="{{ c[3] }}">{{ c[3] }}</td>
+          <td>
+            <div class="actions">
+              <a href="{{ url_for('cliente_editar', id=c[0]) }}" class="edit">Editar</a>
+              <a href="{{ url_for('cliente_excluir', id=c[0]) }}" class="delete">Excluir</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Nenhum cliente cadastrado ainda.</p>
+    {% endif %}
+
+    <div class="buttons">
+      <a href="{{ url_for('cliente_cadastro') }}">Cadastrar Cliente</a>
+      <a href="{{ url_for('index') }}">Voltar à Tela Inicial</a>
+    </div>
+  </div>
+</body>
+</html>

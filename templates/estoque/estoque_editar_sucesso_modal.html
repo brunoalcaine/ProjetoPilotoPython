@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrada de Estoque Atualizada</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="modal success">
+        <img src="{{ url_for('static', filename='atualizado.png') }}" alt="Estoque atualizado">
+        <h2>Entrada de estoque do produto {{ produto_nome }} atualizada com sucesso!</h2>
+        <p>As informações foram salvas corretamente no sistema.</p>
+
+        <div class="buttons">
+            <a href="{{ url_for('estoque_lista') }}" class="btn">Ver Lista de Estoque</a>
+            <a href="{{ url_for('index') }}" class="btn">Voltar ao Menu Principal</a>
+        </div>
+    </div>
+</body>
+</html>
